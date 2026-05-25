@@ -1,0 +1,100 @@
+:root {
+    --primary-color: #52A391;
+    --primary-strong: #3E7A6D;
+    --primary-soft: #E0EFEC;
+    --secondary-color: #C8D2E3;
+    --page-bg: #FBFDFD;
+    --text-color: #2f2f3a;
+    --card-bg: #ffffff;
+    --board-bg: #E8F3F1;
+    --cell-bg: #ffffff;
+    --cell-hover: #EFF7F6;
+    --x-color: #7b8fdd;
+    --o-color: #f09ab6;
+    --win-bg: #d3f8e2;
+}
+
+body {
+    background: var(--page-bg);
+}
+
+.game-card {
+    overflow: hidden;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 16px;
+    border-radius: 18px;
+    background-color: var(--board-bg);
+    box-shadow: inset 0 0 0 1px rgba(160, 170, 220, 0.2);
+    width: min(360px, 90vw);
+    aspect-ratio: 1;
+    grid-auto-rows: 1fr;
+    justify-self: center;
+}
+
+.cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background-color: var(--cell-bg);
+    font-size: clamp(2rem, 8vw, 3.6rem);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--text-color);
+    box-shadow: 0 6px 12px rgba(35, 35, 50, 0.08);
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    aspect-ratio: 1;
+}
+
+.cell:hover {
+    background-color: var(--cell-hover);
+}
+
+.cell:disabled {
+    cursor: not-allowed;
+    opacity: 0.9;
+}
+
+.cell.x {
+    color: var(--x-color);
+}
+
+.cell.o {
+    color: var(--o-color);
+}
+
+.cell.win {
+    background-color: var(--win-bg);
+    box-shadow: 0 12px 20px rgba(110, 196, 160, 0.35);
+}
+
+@media (max-width: 960px) {
+    .board {
+        width: min(420px, 92vw);
+    }
+}
+
+@media (max-width: 600px) {
+    .board {
+        width: min(320px, 92vw);
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .cell {
+        font-size: clamp(1.8rem, 9vw, 3rem);
+    }
+}
+
+@media (max-width: 420px) {
+    .board {
+        width: min(300px, 94vw);
+        gap: 8px;
+        padding: 10px;
+    }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <!-- META -->
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+    <meta name="apple-mobile-web-app-title" content="Fooble Minesweeper"/>
+    <meta name="author" content="Fooble"/>
+    <meta http-equiv="content-language" content="en"/>
+    <meta name="mobile-web-app-capable" content="yes"/>
+    <meta name="revisit-after" content="2 days"/>
+
+    <link href="assets/css/common/fonts.css" rel="stylesheet"/>
+    <link href="assets/css/common/reset.css" rel="stylesheet"/>
+    <link href="assets/css/minesweeper.css" rel="stylesheet"/>
+    <link href="assets/css/common/utils.css" rel="stylesheet"/>
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet"/>
+
+    <meta name="keywords" content="Fooble, Minesweeper, Game"/>
+    <meta name="description"
+          content="A mobile-friendly version of Minesweeper with a medium-sized board. Uncover all the mines to win!"/>
+
+    <title>Minesweeper</title>
+</head>
+<body>
+<div id="mobile-nav-overlay"></div>
+
+<nav>
+    <div class="items">
+        <a href="tic-tac-toe.html"><i class="ri-grid-line"></i> Tic-Tac-Toe</a>
+        <a href="connect-four.html"><i class="ri-disc-line"></i> Connect Four</a>
+        <a class="selected" href="minesweeper.html"><i class="ri-error-warning-line"></i> Minesweeper</a>
+        <a href="memory.html"><i class="ri-sparkling-line"></i> Memory</a>
+    </div>
+
+    <p class="mobile-text">Fooble Games</p>
+    <button class="mobile-nav-toggle" aria-label="Toggle navigation">
+        <i class="ri-gallery-view-2"></i>
+    </button>
+</nav>
+
+<main>
+    <div class="card game-card">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">Solo Game</p>
+                <h1>Minesweeper</h1>
+                <div class="legend">
+                    <span><i class="ri-flag-2-line"></i> Flag</span>
+                    <span><i class="ri-error-warning-line"></i> Mine</span>
+                </div>
+            </div>
+            <div class="status" id="status" role="status" aria-live="polite"></div>
+        </header>
+
+        <div class="game-layout">
+            <section class="mine-board" id="board" role="grid" aria-label="Minesweeper board"></section>
+
+            <aside class="panel">
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <span class="label">Mines</span>
+                        <span class="value" id="mine-count">10</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label">Flags</span>
+                        <span class="value" id="flag-count">0</span>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button class="btn" id="new-game" type="button">
+                        <i class="ri-refresh-line"></i> New Game
+                    </button>
+                    <button class="btn-outline" id="flag-toggle" type="button">
+                        <i class="ri-flag-2-line"></i> Flag Mode: Off
+                    </button>
+                </div>
+
+                <div class="info">
+                    <p>
+                        <strong>How to play:</strong>
+                        Tap to reveal the tiles. Use Flag Mode on mobile devices or right-click on desktop computers to
+                        mark mines.
+                    </p>
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<script src="assets/js/minesweeper.js"></script>
+<script src="assets/js/common/nav.js"></script>
+</body>
+</html>

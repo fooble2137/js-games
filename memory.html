@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <!-- META -->
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+    <meta name="apple-mobile-web-app-title" content="Fooble Memory"/>
+    <meta name="author" content="Fooble"/>
+    <meta http-equiv="content-language" content="en"/>
+    <meta name="mobile-web-app-capable" content="yes"/>
+    <meta name="revisit-after" content="2 days"/>
+
+    <link href="assets/css/common/fonts.css" rel="stylesheet"/>
+    <link href="assets/css/common/reset.css" rel="stylesheet"/>
+    <link href="assets/css/memory.css" rel="stylesheet"/>
+    <link href="assets/css/common/utils.css" rel="stylesheet"/>
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet"/>
+
+    <meta name="keywords" content="Fooble, Memory, Game"/>
+    <meta name="description" content="Can you spot all the pairs of hidden letters? Have a go at this fun game!"/>
+
+    <title>Memory</title>
+</head>
+<body>
+<div id="mobile-nav-overlay"></div>
+
+<nav>
+    <div class="items">
+        <a href="tic-tac-toe.html"><i class="ri-grid-line"></i> Tic-Tac-Toe</a>
+        <a href="connect-four.html"><i class="ri-disc-line"></i> Connect Four</a>
+        <a href="minesweeper.html"><i class="ri-error-warning-line"></i> Minesweeper</a>
+        <a class="selected" href="memory.html"><i class="ri-sparkling-line"></i> Memory</a>
+    </div>
+
+    <p class="mobile-text">Fooble Games</p>
+    <button class="mobile-nav-toggle" aria-label="Toggle navigation">
+        <i class="ri-gallery-view-2"></i>
+    </button>
+</nav>
+
+<main>
+    <div class="card game-card">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">Solo Game</p>
+                <h1>Memory</h1>
+            </div>
+            <div class="status" id="status" role="status" aria-live="polite"></div>
+        </header>
+
+        <div class="game-layout">
+            <section class="memory-board" id="board" role="grid" aria-label="Memory board"></section>
+
+            <aside class="panel">
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <span class="label">Moves</span>
+                        <span class="value" id="move-count">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label">Matches</span>
+                        <span class="value" id="match-count">0</span>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button class="btn" id="new-game" type="button">
+                        <i class="ri-refresh-line"></i> New Game
+                    </button>
+                </div>
+
+                <div class="info">
+                    <p>
+                        <strong>How to play:</strong>
+                        Flip over two cards at a time to find all the matching pairs.
+                    </p>
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<script src="assets/js/memory.js"></script>
+<script src="assets/js/common/nav.js"></script>
+</body>
+</html>

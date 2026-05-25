@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <!-- META -->
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+    <meta name="apple-mobile-web-app-title" content="Fooble Tic-Tac-Toe"/>
+    <meta name="author" content="Fooble"/>
+    <meta http-equiv="content-language" content="en"/>
+    <meta name="mobile-web-app-capable" content="yes"/>
+    <meta name="revisit-after" content="2 days"/>
+
+    <link href="assets/css/common/fonts.css" rel="stylesheet"/>
+    <link href="assets/css/common/reset.css" rel="stylesheet"/>
+    <link href="assets/css/tic-tac-toe.css" rel="stylesheet"/>
+    <link href="assets/css/common/utils.css" rel="stylesheet"/>
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet"/>
+
+    <meta name="keywords" content="Fooble, Tic-Tac-Toe, Game"/>
+    <meta name="description"
+          content="A fun game of tic-tac-toe to play with a friend. Track your scores over multiple games and see who is really the best!"/>
+
+    <title>Tic-Tac-Toe</title>
+</head>
+<body>
+<div id="mobile-nav-overlay"></div>
+
+<nav>
+    <div class="items">
+        <a class="selected" href="tic-tac-toe.html"><i class="ri-grid-line"></i> Tic-Tac-Toe</a>
+        <a href="connect-four.html"><i class="ri-disc-line"></i> Connect Four</a>
+        <a href="minesweeper.html"><i class="ri-error-warning-line"></i> Minesweeper</a>
+        <a href="memory.html"><i class="ri-sparkling-line"></i> Memory</a>
+    </div>
+
+    <p class="mobile-text">Fooble Games</p>
+    <button class="mobile-nav-toggle" aria-label="Toggle navigation">
+        <i class="ri-gallery-view-2"></i>
+    </button>
+</nav>
+
+<main>
+    <div class="card game-card">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">2 Player Game</p>
+                <h1>Tic-Tac-Toe</h1>
+                <div class="legend">
+                    <span><i class="ri-close-large-line" style="color: var(--x-color)"></i> Player X</span>
+                    <span><i class="ri-circle-line" style="color: var(--o-color)"></i> Player O</span>
+                </div>
+            </div>
+            <div class="status" id="status" role="status" aria-live="polite"></div>
+        </header>
+
+        <div class="game-layout">
+            <section class="board" id="board" aria-label="Tic-Tac-Toe board">
+                <button class="cell" type="button" aria-label="Cell 1" data-index="0"></button>
+                <button class="cell" type="button" aria-label="Cell 2" data-index="1"></button>
+                <button class="cell" type="button" aria-label="Cell 3" data-index="2"></button>
+                <button class="cell" type="button" aria-label="Cell 4" data-index="3"></button>
+                <button class="cell" type="button" aria-label="Cell 5" data-index="4"></button>
+                <button class="cell" type="button" aria-label="Cell 6" data-index="5"></button>
+                <button class="cell" type="button" aria-label="Cell 7" data-index="6"></button>
+                <button class="cell" type="button" aria-label="Cell 8" data-index="7"></button>
+                <button class="cell" type="button" aria-label="Cell 9" data-index="8"></button>
+            </section>
+
+            <aside class="panel">
+                <div class="scoreboard">
+                    <div class="score-box" id="player-x">
+                        <span class="label">Player X</span>
+                        <span class="value" id="score-x">0</span>
+                    </div>
+                    <div class="score-box" id="player-o">
+                        <span class="label">Player O</span>
+                        <span class="value" id="score-o">0</span>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button class="btn" id="reset-round" type="button">
+                        <i class="ri-refresh-line"></i> New Round
+                    </button>
+                    <button class="btn-outline" id="reset-scores" type="button">
+                        <i class="ri-delete-bin-6-line"></i> Reset Scores
+                    </button>
+                </div>
+
+                <div class="info">
+                    <p>
+                        <strong>How to play:</strong>
+                        Take turns to place your symbol. The first player to get three in a row wins the round.
+                    </p>
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<script src="assets/js/tic-tac-toe.js"></script>
+<script src="assets/js/common/nav.js"></script>
+</body>
+</html>
